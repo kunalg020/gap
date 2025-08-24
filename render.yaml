@@ -1,0 +1,21 @@
+
+services:
+  - type: worker
+    name: gap-scanner-worker
+    env: python
+    plan: starter
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python main.py"
+    envVars:
+      - key: DHAN_AUTH_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SYMBOLS
+        sync: false
+      - key: INTERVAL_SECONDS
+        value: "300"
+      - key: MARKET
+        value: "NSE"
